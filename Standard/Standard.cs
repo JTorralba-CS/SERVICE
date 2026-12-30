@@ -312,9 +312,9 @@ namespace Standard
 
                 data = $"{i.ToString("D6")}-{data}";
 
-                _item($"{data}");
+                _item($"{data} ❤");
 
-                Thread.Sleep(25);
+                Thread.Sleep(250);
 
                 i++;
             }

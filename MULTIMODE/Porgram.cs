@@ -1,13 +1,12 @@
 ﻿
+using Standard;
 using System;
 using System.IO;
 using System.Reflection;
 using System.ServiceProcess;
+using System.Text;
 using System.Windows.Forms;
-
 using Application = System.Windows.Forms.Application;
-
-using Standard;
 
 namespace MULTIMODE
 {
@@ -15,6 +14,14 @@ namespace MULTIMODE
     {
         static void Main(string[] args)
         {
+            try
+            {
+                Console.OutputEncoding = Encoding.UTF8;
+            }
+            catch (System.IO.IOException e)
+            {
+            }
+
             string mode = args.Length > 0 ? args[0].ToLower() : "-cli";
 
             string assemblyFileDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
